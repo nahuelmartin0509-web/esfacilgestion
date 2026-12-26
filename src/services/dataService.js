@@ -133,6 +133,9 @@ export const dataService = {
    * Debe invocarse únicamente cuando el usuario autenticado fue confirmado como `admin`.
    */
   subscribeAllCollections({ onCollectionUpdate, onCollectionError }) {
+    if (!db) {
+      return () => {};
+    }
     const unsubscribers = COLLECTIONS.map((colName) => {
       const colRef = collection(db, colName);
       return onSnapshot(

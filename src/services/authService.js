@@ -35,13 +35,17 @@ export function mapFirebaseAuthError(error) {
 
 export const authService = {
   subscribeAuthState(callback) {
+    if (!auth) {
+      callback(null);
+      return () => {};
+    }
     return onAuthStateChanged(auth, callback);
   },
 
   async loginWithEmail(email, password) {
-    if (!isFirebaseConfigured) {
+    if (!isFirebaseConfigured || !auth) {
       throw new Error(
-        'Falta configurar las credenciales reales de Firebase en el archivo .env.local (reemplazá "..." y reiniciá npm run dev).'
+        'Faltan las variables VITE_FIREBASE_* en este entorno. Cargalas en Vercel (Settings → Environment Variables) y hacé Redeploy, o revisá .env.local en local.'
       );
     }
     try {
@@ -53,6 +57,14 @@ export const authService = {
   },
 
   async fetchUserProfile(uid) {
+    if (!db) {
+      return {
+        exists: false,
+        data: null,
+        role: null,
+        error: 'Firestore no está inicializado por falta de variables de entorno.',
+      };
+    }
     try {
       const ref = doc(db, 'users', uid);
       const snap = await getDoc(ref);
@@ -77,6 +89,7 @@ export const authService = {
   },
 
   async logout() {
+    if (!auth) return;
     await signOut(auth);
   },
 };

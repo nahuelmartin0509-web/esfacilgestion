@@ -41,7 +41,7 @@ export function LoginScreen() {
               isConfigured ? 'bg-emerald-500' : 'bg-[#F97316]'
             }`}
           />
-          {isConfigured ? 'Firebase conectado' : 'Configuración pendiente (.env.local)'}
+          {isConfigured ? 'Firebase conectado' : 'Faltan variables VITE_FIREBASE_*'}
         </span>
       </div>
 
@@ -101,10 +101,13 @@ export function LoginScreen() {
               <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-orange-200 bg-orange-50/80 p-3.5 text-left text-xs text-[#9A3412]">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]" />
                 <div>
-                  <p className="font-bold text-[#EA580C]">Completá tus claves en .env.local</p>
+                  <p className="font-bold text-[#EA580C]">
+                    Faltan variables de entorno de Firebase
+                  </p>
                   <p className="mt-0.5 leading-relaxed">
-                    Reemplazá los valores <code className="rounded bg-white px-1 font-mono">...</code> en{' '}
-                    <code className="rounded bg-white px-1 font-mono">.env.local</code> por tus credenciales de Firebase y reiniciá Vite.
+                    Si estás en <strong>Vercel</strong>, agregá las 6 variables{' '}
+                    <code className="rounded bg-white px-1 font-mono">VITE_FIREBASE_*</code> en{' '}
+                    <strong>Settings → Environment Variables</strong> y hacé <strong>Redeploy</strong>. En local, revisá <code className="rounded bg-white px-1 font-mono">.env.local</code>.
                   </p>
                 </div>
               </div>
